@@ -145,9 +145,6 @@
         <button id="tab-calc" type="button" class="desktop-tab px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700 transition">
           <i data-lucide="calculator" class="w-4 h-4"></i> Calculators
         </button>
-        <button id="tab-checklist" type="button" class="desktop-tab px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700 transition">
-          <i data-lucide="clipboard-check" class="w-4 h-4"></i> Branch Audit
-        </button>
         <button id="tab-upload" type="button" class="desktop-tab px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700 transition">
           <i data-lucide="file-plus-2" class="w-4 h-4"></i> Add New
         </button>
@@ -199,10 +196,6 @@
               <div id="stat-total-count" class="text-lg font-black text-white leading-none">181</div>
               <div class="text-[10px] text-slate-300 font-medium mt-0.5">Circulars</div>
             </div>
-            <button id="btn-hero-checklist" type="button" class="m3-press bg-vrl-yellow hover:bg-vrl-gold text-vrl-dark rounded-2xl px-3.5 py-2 text-left shadow-sm">
-              <div class="text-[10px] font-bold uppercase tracking-wide opacity-80">Audit Mode</div>
-              <div id="hero-audit-progress" class="text-sm font-black leading-tight">0 / 12 Done</div>
-            </button>
           </div>
         </div>
 
@@ -461,41 +454,6 @@
       </div>
     </section>
 
-    <!-- VIEW 4: ON-SITE BRANCH AUDIT CHECKLIST -->
-    <section id="view-checklist" class="hidden space-y-4">
-      <div class="bg-white dark:bg-vrl-surface rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-m3-1 p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-vrl-yellow px-2.5 py-1 rounded-full">Field Inspection Mode</span>
-            <h2 class="text-lg sm:text-xl font-extrabold mt-1.5">12-Point Branch Compliance Checklist</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Tap Pass / Issue / N/A during your branch visit — auto-linked to latest VRL circulars.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <input id="audit-branch-name" type="text" placeholder="Branch Name / Code (e.g. HBL - Hubballi)"
-              class="px-3.5 py-2 text-xs sm:text-sm rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-vrl-gold" />
-            <button id="btn-copy-audit-report" type="button" class="m3-press px-4 py-2 rounded-2xl bg-vrl-yellow hover:bg-vrl-gold text-vrl-dark font-bold text-xs inline-flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Copy Report
-            </button>
-            <button id="btn-reset-checklist" type="button" class="m3-press px-3 py-2 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">
-              Reset
-            </button>
-          </div>
-        </div>
-        <!-- Progress Bar -->
-        <div class="mt-4">
-          <div class="flex justify-between text-xs font-bold mb-1.5">
-            <span id="checklist-summary-label">0 of 12 checks completed</span>
-            <span id="checklist-issues-label" class="text-rose-600 dark:text-rose-400">0 Issues Flagged</span>
-          </div>
-          <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-            <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-vrl-yellow to-emerald-500 transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
-      </div>
-
-      <div id="checklist-items" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-    </section>
-
     <!-- VIEW 5: ADD / UPLOAD NEW CIRCULAR -->
     <section id="view-upload" class="hidden">
       <div class="max-w-3xl mx-auto bg-white dark:bg-vrl-surface rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-m3-1 p-5 sm:p-6 space-y-5">
@@ -605,10 +563,6 @@
       <span class="nav-icon-wrap w-12 h-7 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 transition"><i data-lucide="calculator" class="w-4 h-4"></i></span>
       <span class="nav-label text-[10px] font-semibold text-slate-500 dark:text-slate-400">Calc</span>
     </button>
-    <button type="button" data-mob-tab="checklist" class="mob-tab flex flex-col items-center gap-0.5 flex-1 py-1">
-      <span class="nav-icon-wrap w-12 h-7 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 transition"><i data-lucide="clipboard-check" class="w-4 h-4"></i></span>
-      <span class="nav-label text-[10px] font-semibold text-slate-500 dark:text-slate-400">Audit</span>
-    </button>
     <button type="button" data-mob-tab="upload" class="mob-tab flex flex-col items-center gap-0.5 flex-1 py-1">
       <span class="nav-icon-wrap w-12 h-7 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 transition"><i data-lucide="file-plus-2" class="w-4 h-4"></i></span>
       <span class="nav-label text-[10px] font-semibold text-slate-500 dark:text-slate-400">Add</span>
@@ -668,7 +622,7 @@
       <div id="pins-list" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
       <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex justify-between items-center">
         <button id="btn-clear-pins" type="button" class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">Clear All</button>
-        <button id="btn-copy-all-pins" type="button" class="m3-press px-4 py-2 rounded-xl bg-vrl-yellow text-vrl-dark text-xs font-extrabold">Copy Checklist</button>
+        <button id="btn-copy-all-pins" type="button" class="m3-press px-4 py-2 rounded-xl bg-vrl-yellow text-vrl-dark text-xs font-extrabold">Copy All</button>
       </div>
     </div>
   </div>
@@ -735,25 +689,9 @@
       { tag: 'RATE • 10 AUG 2026', title: 'Tyre 1.5x / 2x Actual Weight', ref: 'HO Circular', q: 'tyre', grad: 'from-slate-700 to-slate-900' }
     ];
 
-    const AUDIT_CHECKLIST_ITEMS = [
-      { id: 'chk1', title: 'Zero Personal PhonePe / G-Pay Collections', ref: 'CIR-17/2026-27 & CIR-07/2026-27', detail: 'Verify all freight, LLH & hamali go to Company QR only (Rs 1,000 penalty per personal tx).' },
-      { id: 'chk2', title: 'Zero Return Medicine (HLM) Bookings', ref: 'CIR-16/2026-27 (12 Dec 2026)', detail: 'Confirm no return/expiry medicine consignments booked after 12 Dec 2026.' },
-      { id: 'chk3', title: 'Suspected Parcels Police Board Displayed', ref: 'CIR-14/2026-27 (17 Nov 2026)', detail: 'Verify board in English, Hindi & Local Language at booking counter.' },
-      { id: 'chk4', title: 'Stickering Done by Staff (Not Hamals)', ref: 'CIR-15/2026-27 & CIR-02/2026-27', detail: 'Confirm staff paste parcel stickers immediately after booking (Rs 5,000 interchange recovery).' },
-      { id: 'chk5', title: 'Tyre & Two-Wheeler Weights Correct', ref: '10 Aug 2026 & CIR-10/2026-27', detail: 'Truck Tyre 1.5x AWT, Car/Tractor/JCB 2x AWT; Two-Wheelers 800–2000 kg by CC.' },
-      { id: 'chk6', title: 'Zero Deliveries Without Cash Receipt (CR)', ref: 'CIR-13/2023-24 & R.B. Malgi Memo', detail: 'Confirm CR raised before every physical delivery and signed PODs sent daily to Varur.' },
-      { id: 'chk7', title: 'Zero Part Deliveries & ODA via Co-Loader', ref: 'CIR-14/2026-27 & CIR-14/2025-26', detail: 'No part delivery in branch; ODA delivered via Co-Loader with Bank payment only.' },
-      { id: 'chk8', title: 'Pesticides Separated from Food in Godown', ref: 'CIR-12/2025-26 & CIR-02/2026-27', detail: 'Physically verify pesticides are never stacked/loaded with food consignments.' },
-      { id: 'chk9', title: 'CCTV Covers Material, Customers & Staff', ref: 'CIR-02/2026-27 & CIR-07/2026-27', detail: 'Verify CCTV working and angled cleanly at booking counter and weighment area.' },
-      { id: 'chk10', title: 'Daily Weighment Register & Crane ≥250 kg', ref: 'CIR-07/2026-27 & Master Policy', detail: 'Check daily weighment register and verify Crane charges (Re 1/kg, Min 500, Max 2500) on ≥250 kg articles.' },
-      { id: 'chk11', title: 'India Post Centralised Code Used (Zero Cash)', ref: 'CIR-06/2026-27 (10 Jul 2026)', detail: 'Confirm BOOK@BGCITYNBC stamp used and no unauthorized petty cash postage vouchers.' },
-      { id: 'chk12', title: 'No Employee / Relative Attached Vehicles', ref: 'CIR-14/2026-27 (17 Nov 2026)', detail: 'Verify local hire / attached vehicles do not belong to employees, ex-employees, or relatives.' }
-    ];
-
     const STORAGE_KEY_CIR = 'vrl_audit_custom_circulars_v1';
     const STORAGE_KEY_POL = 'vrl_audit_custom_policies_v1';
     const STORAGE_KEY_PINS = 'vrl_audit_pins_v1';
-    const STORAGE_KEY_CHK = 'vrl_audit_checklist_v2';
     const STORAGE_KEY_THEME = 'vrl_audit_theme_v2';
 
     let state = {
@@ -768,8 +706,6 @@
       policies: [],
       circulars: [],
       pins: [],
-      checklist: {},
-      branchName: '',
       darkMode: false,
       modalItem: null
     };
@@ -790,9 +726,6 @@
       state.policies = customPols ? customPols : JSON.parse(JSON.stringify(INITIAL_DATA.policies));
       state.circulars = [...customCirs, ...INITIAL_DATA.circulars].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       state.pins = safeGetStorage(STORAGE_KEY_PINS, []);
-      const savedChk = safeGetStorage(STORAGE_KEY_CHK, { items: {}, branch: '' });
-      state.checklist = savedChk.items || {};
-      state.branchName = savedChk.branch || '';
       state.darkMode = safeGetStorage(STORAGE_KEY_THEME, false);
       applyTheme();
     }
@@ -1133,52 +1066,6 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // 12-Point Branch Audit Checklist
-    function renderChecklist() {
-      document.getElementById('audit-branch-name').value = state.branchName;
-      const done = Object.values(state.checklist).filter(Boolean).length;
-      const issues = Object.values(state.checklist).filter(v => v === 'ISSUE').length;
-      const pct = Math.round((done / AUDIT_CHECKLIST_ITEMS.length) * 100);
-      document.getElementById('checklist-summary-label').textContent = `${done} of ${AUDIT_CHECKLIST_ITEMS.length} checks completed (${pct}%)`;
-      document.getElementById('checklist-issues-label').textContent = `${issues} Issue${issues === 1 ? '' : 's'} Flagged`;
-      document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
-      document.getElementById('hero-audit-progress').textContent = `${done} / ${AUDIT_CHECKLIST_ITEMS.length} Done`;
-
-      const wrap = document.getElementById('checklist-items');
-      wrap.innerHTML = AUDIT_CHECKLIST_ITEMS.map((item, idx) => {
-        const val = state.checklist[item.id] || '';
-        const border = val === 'PASS' ? 'border-emerald-300 dark:border-emerald-800'
-          : val === 'ISSUE' ? 'border-rose-300 dark:border-rose-800'
-          : 'border-slate-200/80 dark:border-slate-800';
-        return `
-          <div class="bg-white dark:bg-vrl-surface rounded-2xl border ${border} p-4 shadow-m3-1 flex flex-col justify-between gap-3">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-[10px] font-extrabold text-slate-400">CHECK #${idx+1}</span>
-                <span class="text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">${escapeHtml(item.ref)}</span>
-              </div>
-              <h4 class="font-extrabold text-sm">${escapeHtml(item.title)}</h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(item.detail)}</p>
-            </div>
-            <div class="grid grid-cols-3 gap-1.5">
-              <button type="button" data-chk="${item.id}" data-val="PASS" class="m3-press py-1.5 rounded-xl text-xs font-bold border ${val==='PASS' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">Pass</button>
-              <button type="button" data-chk="${item.id}" data-val="ISSUE" class="m3-press py-1.5 rounded-xl text-xs font-bold border ${val==='ISSUE' ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">Issue</button>
-              <button type="button" data-chk="${item.id}" data-val="NA" class="m3-press py-1.5 rounded-xl text-xs font-bold border ${val==='NA' ? 'bg-slate-600 text-white border-slate-600' : 'bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'}">N/A</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      wrap.querySelectorAll('[data-chk]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-chk');
-          const v = btn.getAttribute('data-val');
-          state.checklist[id] = (state.checklist[id] === v) ? '' : v;
-          safeSetStorage(STORAGE_KEY_CHK, { items: state.checklist, branch: state.branchName });
-          renderChecklist();
-        });
-      });
-    }
-
     function populateFilters() {
       const catSel = document.getElementById('archive-cat-filter');
       const newCatSel = document.getElementById('new-cir-cat');
@@ -1285,7 +1172,7 @@
 
     function switchTab(tab) {
       state.activeTab = tab;
-      ['lookup', 'archive', 'calc', 'checklist', 'upload'].forEach(t => {
+      ['lookup', 'archive', 'calc', 'upload'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         const dBtn = document.getElementById(`tab-${t}`);
         if (dBtn) dBtn.classList.toggle('rail-active', t === tab);
@@ -1297,7 +1184,6 @@
       if (tab === 'lookup') renderLookupView();
       if (tab === 'archive') renderArchiveView();
       if (tab === 'calc') updateCalculators();
-      if (tab === 'checklist') renderChecklist();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (window.lucide) lucide.createIcons();
     }
@@ -1305,7 +1191,6 @@
     function renderAll() {
       if (state.activeTab === 'lookup') renderLookupView();
       if (state.activeTab === 'archive') renderArchiveView();
-      if (state.activeTab === 'checklist') renderChecklist();
     }
 
     let appBooted = false;
@@ -1319,7 +1204,6 @@
       renderAlertsCarousel();
       updatePinUI();
       updateCalculators();
-      renderChecklist();
       renderLookupView();
       if (!appBooted) {
         appBooted = true;
@@ -1390,14 +1274,13 @@
 
     function wireAppEvents() {
 
-      ['lookup', 'archive', 'calc', 'checklist', 'upload'].forEach(t => {
+      ['lookup', 'archive', 'calc', 'upload'].forEach(t => {
         document.getElementById(`tab-${t}`).addEventListener('click', () => switchTab(t));
       });
       document.querySelectorAll('.mob-tab').forEach(b => {
         b.addEventListener('click', () => switchTab(b.getAttribute('data-mob-tab')));
       });
       document.getElementById('btn-fab-add').addEventListener('click', () => switchTab('upload'));
-      document.getElementById('btn-hero-checklist').addEventListener('click', () => switchTab('checklist'));
       document.getElementById('btn-theme-toggle').addEventListener('click', () => {
         state.darkMode = !state.darkMode;
         safeSetStorage(STORAGE_KEY_THEME, state.darkMode);
@@ -1430,31 +1313,6 @@
         document.getElementById(id).addEventListener('change', updateCalculators);
       });
 
-      // Checklist actions
-      document.getElementById('audit-branch-name').addEventListener('input', e => {
-        state.branchName = e.target.value;
-        safeSetStorage(STORAGE_KEY_CHK, { items: state.checklist, branch: state.branchName });
-      });
-      document.getElementById('btn-reset-checklist').addEventListener('click', () => {
-        state.checklist = {};
-        safeSetStorage(STORAGE_KEY_CHK, { items: {}, branch: state.branchName });
-        renderChecklist();
-        showToast('Branch audit checklist cleared');
-      });
-      document.getElementById('btn-copy-audit-report').addEventListener('click', () => {
-        const lines = [
-          `VRL LOGISTICS — BRANCH AUDIT REPORT`,
-          `Branch: ${state.branchName || 'Not Specified'} | Date: ${new Date().toLocaleDateString('en-IN')}`,
-          `Auditor: VRL Internal Audit Team`,
-          ''
-        ];
-        AUDIT_CHECKLIST_ITEMS.forEach((it, i) => {
-          const st = state.checklist[it.id] || 'PENDING';
-          lines.push(`${i+1}. [${st}] ${it.title} (${it.ref})`);
-        });
-        copyText(lines.join('\n'));
-      });
-
       // Modal & Pins
       document.getElementById('btn-close-modal').addEventListener('click', () => document.getElementById('modal-circular').classList.add('hidden'));
       document.getElementById('modal-circular').addEventListener('click', e => { if (e.target.id === 'modal-circular') document.getElementById('modal-circular').classList.add('hidden'); });
@@ -1473,7 +1331,7 @@
       });
       document.getElementById('btn-copy-all-pins').addEventListener('click', () => {
         if (!state.pins.length) { showToast('No pins to copy'); return; }
-        copyText('VRL Internal Audit Reference Checklist:\n\n' + state.pins.map((p, i) => `${i+1}. ${p.title} [${p.ref}, ${fmtDate(p.date)}]\n   ${p.summary}`).join('\n\n'));
+        copyText('VRL Circular Saved References:\n\n' + state.pins.map((p, i) => `${i+1}. ${p.title} [${p.ref}, ${fmtDate(p.date)}]\n   ${p.summary}`).join('\n\n'));
       });
 
       // Upload / Add Circular
@@ -1545,7 +1403,7 @@
       });
 
       document.getElementById('btn-export-json').addEventListener('click', () => {
-        const payload = { policies: state.policies, customCirculars: safeGetStorage(STORAGE_KEY_CIR, []), pins: state.pins, checklist: state.checklist, branchName: state.branchName };
+        const payload = { policies: state.policies, customCirculars: safeGetStorage(STORAGE_KEY_CIR, []), pins: state.pins };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a'); a.href = url; a.download = `vrl_audit_hub_backup_${new Date().toISOString().slice(0,10)}.json`; a.click();
@@ -1559,8 +1417,7 @@
           if (data.policies) safeSetStorage(STORAGE_KEY_POL, data.policies);
           if (data.customCirculars) safeSetStorage(STORAGE_KEY_CIR, data.customCirculars);
           if (data.pins) safeSetStorage(STORAGE_KEY_PINS, data.pins);
-          if (data.checklist) safeSetStorage(STORAGE_KEY_CHK, { items: data.checklist, branch: data.branchName || '' });
-          initData(); populateFilters(); updatePinUI(); renderChecklist(); renderAll(); showToast('Backup restored successfully');
+          initData(); populateFilters(); updatePinUI(); renderAll(); showToast('Backup restored successfully');
         } catch (err) { showToast('Invalid JSON backup file'); }
       });
 
