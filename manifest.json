@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "VRL Audit Hub",
-  "short_name": "VRL Audit",
+  "name": "VRL Circular",
+  "short_name": "VRL Circular",
   "description": "VRL Logistics Internal Audit Circular Lookup (HO Varur)",
   "start_url": "./",
   "scope": "./",
