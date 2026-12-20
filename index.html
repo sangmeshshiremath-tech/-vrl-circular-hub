@@ -145,9 +145,6 @@
         <button id="tab-calc" type="button" class="desktop-tab px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700 transition">
           <i data-lucide="calculator" class="w-4 h-4"></i> Calculators
         </button>
-        <button id="tab-upload" type="button" class="desktop-tab px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700 transition">
-          <i data-lucide="file-plus-2" class="w-4 h-4"></i> Add New
-        </button>
       </nav>
 
       <!-- Action Icons -->
@@ -454,100 +451,9 @@
       </div>
     </section>
 
-    <!-- VIEW 5: ADD / UPLOAD NEW CIRCULAR -->
-    <section id="view-upload" class="hidden">
-      <div class="max-w-3xl mx-auto bg-white dark:bg-vrl-surface rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-m3-1 p-5 sm:p-6 space-y-5">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <h2 class="text-lg sm:text-xl font-extrabold">Add New HO Circular</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Upload an <code>.odt</code> or <code>.txt</code> circular (or paste text) — auto-categorizes &amp; supersedes old policy rules.</p>
-          </div>
-          <button id="btn-reset-custom" type="button" class="m3-press text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 px-3 py-1.5 rounded-xl font-bold border border-rose-200 dark:border-rose-900 whitespace-nowrap">
-            Reset Custom Data
-          </button>
-        </div>
-
-        <div class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-vrl-gold rounded-2xl p-5 text-center bg-slate-50 dark:bg-slate-900/60 transition">
-          <i data-lucide="file-up" class="w-8 h-8 text-slate-400 mx-auto mb-2"></i>
-          <label class="m3-press inline-block px-5 py-2.5 rounded-2xl bg-vrl-dark dark:bg-vrl-yellow text-vrl-yellow dark:text-vrl-dark font-bold text-sm cursor-pointer shadow-sm">
-            Choose .ODT or .TXT Circular File
-            <input id="new-cir-file" type="file" accept=".odt,.txt" class="hidden" />
-          </label>
-          <p id="upload-file-status" class="text-xs text-slate-500 dark:text-slate-400 mt-2">Or paste circular text below — auto-detection runs instantly.</p>
-        </div>
-
-        <form id="form-add-circular" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Circular Full Text *</label>
-            <textarea id="new-cir-text" rows="5" required placeholder="Paste new circular text here (e.g., No: VRL/VRR/HO/CIR-18/2026-27  25th December 2026...)"
-              class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:border-vrl-gold outline-none"></textarea>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Circular Number</label>
-              <input id="new-cir-num" type="text" placeholder="VRL/VRR/HO/CIR-18/2026-27"
-                class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Circular Date *</label>
-              <input id="new-cir-date" type="date" required
-                class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Signed By</label>
-              <input id="new-cir-sign" type="text" placeholder="Dr. Vijay Sankeshwar (CMD)"
-                class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Subject / Title *</label>
-              <input id="new-cir-title" type="text" required placeholder="Revised Tyre Booking Rate Policy"
-                class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Auto-Detected Category *</label>
-              <select id="new-cir-cat" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none"></select>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 space-y-2.5">
-            <label class="flex items-center gap-2 text-sm font-bold text-amber-900 dark:text-amber-300 cursor-pointer">
-              <input id="new-cir-update-policy" type="checkbox" class="rounded border-amber-400" />
-              Also update / supersede an Active Audit Policy Card
-            </label>
-            <div id="update-policy-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <div>
-                <label class="block text-xs font-bold text-amber-900 dark:text-amber-300 mb-1">Policy to Update (or Create New)</label>
-                <select id="new-cir-target-policy" class="w-full px-3 py-2 text-sm rounded-xl border border-amber-300 dark:border-amber-800 bg-white dark:bg-slate-900"></select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-amber-900 dark:text-amber-300 mb-1">New Active Rate / Rule Summary</label>
-                <input id="new-cir-summary" type="text" placeholder="e.g. Truck Tyre 1.25x actual weight..."
-                  class="w-full px-3 py-2 text-sm rounded-xl border border-amber-300 dark:border-amber-800 bg-white dark:bg-slate-900" />
-              </div>
-            </div>
-          </div>
-
-          <div class="flex justify-end">
-            <button type="submit" class="m3-press px-6 py-3 rounded-2xl bg-vrl-yellow hover:bg-vrl-gold text-vrl-dark font-extrabold text-sm shadow-m3-fab inline-flex items-center gap-2">
-              <i data-lucide="check-circle-2" class="w-4 h-4"></i> Save Circular &amp; Update Hub
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
-
   </main>
 
   <!-- Material 3 Floating Action Button (Quick Add Circular) -->
-  <button id="btn-fab-add" type="button" title="Add New Circular" aria-label="Add New Circular"
-    class="m3-press fixed bottom-20 md:bottom-7 right-4 sm:right-6 z-30 h-14 px-4 rounded-2xl bg-vrl-yellow hover:bg-vrl-gold text-vrl-dark font-extrabold text-sm shadow-m3-fab flex items-center gap-2 border border-yellow-300">
-    <i data-lucide="plus" class="w-5 h-5"></i>
-    <span class="hidden sm:inline">New Circular</span>
-  </button>
 
   <!-- Android Material 3 Bottom Navigation Bar (Mobile / Tablet) -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-vrl-surface/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1 py-1.5 flex items-center justify-around shadow-m3-sheet" aria-label="Mobile navigation">
@@ -562,10 +468,6 @@
     <button type="button" data-mob-tab="calc" class="mob-tab flex flex-col items-center gap-0.5 flex-1 py-1">
       <span class="nav-icon-wrap w-12 h-7 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 transition"><i data-lucide="calculator" class="w-4 h-4"></i></span>
       <span class="nav-label text-[10px] font-semibold text-slate-500 dark:text-slate-400">Calc</span>
-    </button>
-    <button type="button" data-mob-tab="upload" class="mob-tab flex flex-col items-center gap-0.5 flex-1 py-1">
-      <span class="nav-icon-wrap w-12 h-7 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-300 transition"><i data-lucide="file-plus-2" class="w-4 h-4"></i></span>
-      <span class="nav-label text-[10px] font-semibold text-slate-500 dark:text-slate-400">Add</span>
     </button>
   </nav>
 
@@ -1068,16 +970,11 @@
 
     function populateFilters() {
       const catSel = document.getElementById('archive-cat-filter');
-      const newCatSel = document.getElementById('new-cir-cat');
       const catsNoAll = CATEGORIES.map(c => c.name).filter(n => n !== 'All');
       catSel.innerHTML = '<option value="ALL">All Categories</option>' + catsNoAll.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-      newCatSel.innerHTML = catsNoAll.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
 
       const years = [...new Set(state.circulars.map(c => (c.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
       document.getElementById('archive-year-filter').innerHTML = '<option value="ALL">All Years</option>' + years.map(y => `<option value="${y}">${y}</option>`).join('');
-
-      document.getElementById('new-cir-target-policy').innerHTML = '<option value="__NEW__">+ Create New Active Policy Card</option>' +
-        state.policies.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.topic)}</option>`).join('');
     }
 
     function updateCalculators() {
@@ -1133,46 +1030,9 @@
       document.getElementById('calc-st-amt').textContent = `Rs. ${amt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
-    function autoAnalyzeCircularText(txt) {
-      const mNum = txt.match(/VRL\/[A-Z0-9/\-]+(?:CIR|HO)[A-Z0-9/\-]*?\d{2,4}-\d{2}/i);
-      if (mNum && !document.getElementById('new-cir-num').value) document.getElementById('new-cir-num').value = mNum[0].toUpperCase();
-      const months = { jan:'01',feb:'02',mar:'03',apr:'04',may:'05',jun:'06',jul:'07',aug:'08',sep:'09',oct:'10',nov:'11',dec:'12' };
-      const mDt = txt.match(/(\d{1,2})\s*(?:st|nd|rd|th)?\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[,.\s]+(\d{4})/i);
-      if (mDt) document.getElementById('new-cir-date').value = `${mDt[3]}-${months[mDt[2].toLowerCase().slice(0,3)]}-${String(mDt[1]).padStart(2,'0')}`;
-      else {
-        const mDt2 = txt.match(/(\d{1,2})[./-](\d{1,2})[./-](\d{4})/);
-        if (mDt2) document.getElementById('new-cir-date').value = `${mDt2[3]}-${String(mDt2[2]).padStart(2,'0')}-${String(mDt2[1]).padStart(2,'0')}`;
-      }
-      const up = txt.toUpperCase();
-      const signEl = document.getElementById('new-cir-sign');
-      if (!signEl.value) {
-        if (up.includes('ANAND SANKESHWAR')) signEl.value = 'Dr. Anand Sankeshwar (MD)';
-        else if (up.includes('VIJAY SANKESHWAR')) signEl.value = 'Dr. Vijay Sankeshwar (CMD)';
-        else if (up.includes('SUNIL NALAVADI')) signEl.value = 'Sunil Nalavadi (CFO)';
-        else if (up.includes('MALGI')) signEl.value = 'R.B. Malgi (VP Accounts)';
-      }
-      const low = txt.toLowerCase();
-      let cat = 'Booking Rates & Weight';
-      if (/opening of branches|closure of branches|merger of branches|change of address/.test(low)) cat = 'Branch Network';
-      else if (/prohibited|contraband|cigarette|return medicine|hlm|plastic scrap/.test(low)) cat = 'Prohibited & Restricted Goods';
-      else if (/phonepe|qr code|overdue|cash receipt|post office|india post/.test(low)) cat = 'Payments, Billing & Credit';
-      else if (/storage|ucp|notice period/.test(low)) cat = 'Storage, Notice & UCP';
-      else if (/door delivery|door collection|oda|co-loader|part delivery/.test(low)) cat = 'Door Delivery & Collection';
-      else if (/gst|e-way|rcm|pin code/.test(low)) cat = 'GST, E-Way Bill & Compliance';
-      else if (/hamal|tpt|sticker|underload|driver app|10 kg/.test(low)) cat = 'TPT, Loading & Operations';
-      else if (/cctv|salary|timing|customer visit|mobile phone/.test(low)) cat = 'Audit, Discipline & Staff';
-      document.getElementById('new-cir-cat').value = cat;
-
-      const titleEl = document.getElementById('new-cir-title');
-      if (!titleEl.value) {
-        const lines = txt.split('\n').map(l => l.trim()).filter(l => l.length > 8 && !/^(no\.?:?\s*vrl|c\s*i\s*r\s*c\s*u\s*l\s*a\s*r|date\s*:)/i.test(l));
-        if (lines.length) titleEl.value = lines[0].slice(0, 90);
-      }
-    }
-
     function switchTab(tab) {
       state.activeTab = tab;
-      ['lookup', 'archive', 'calc', 'upload'].forEach(t => {
+      ['lookup', 'archive', 'calc'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         const dBtn = document.getElementById(`tab-${t}`);
         if (dBtn) dBtn.classList.toggle('rail-active', t === tab);
@@ -1180,7 +1040,6 @@
       document.querySelectorAll('.mob-tab').forEach(b => {
         b.classList.toggle('nav-pill-active', b.getAttribute('data-mob-tab') === tab);
       });
-      document.getElementById('btn-fab-add').classList.toggle('hidden', tab === 'upload');
       if (tab === 'lookup') renderLookupView();
       if (tab === 'archive') renderArchiveView();
       if (tab === 'calc') updateCalculators();
@@ -1274,13 +1133,12 @@
 
     function wireAppEvents() {
 
-      ['lookup', 'archive', 'calc', 'upload'].forEach(t => {
+      ['lookup', 'archive', 'calc'].forEach(t => {
         document.getElementById(`tab-${t}`).addEventListener('click', () => switchTab(t));
       });
       document.querySelectorAll('.mob-tab').forEach(b => {
         b.addEventListener('click', () => switchTab(b.getAttribute('data-mob-tab')));
       });
-      document.getElementById('btn-fab-add').addEventListener('click', () => switchTab('upload'));
       document.getElementById('btn-theme-toggle').addEventListener('click', () => {
         state.darkMode = !state.darkMode;
         safeSetStorage(STORAGE_KEY_THEME, state.darkMode);
@@ -1334,74 +1192,6 @@
         copyText('VRL Circular Saved References:\n\n' + state.pins.map((p, i) => `${i+1}. ${p.title} [${p.ref}, ${fmtDate(p.date)}]\n   ${p.summary}`).join('\n\n'));
       });
 
-      // Upload / Add Circular
-      document.getElementById('new-cir-text').addEventListener('input', e => { if (e.target.value.length > 20) autoAnalyzeCircularText(e.target.value); });
-      document.getElementById('new-cir-update-policy').addEventListener('change', e => document.getElementById('update-policy-fields').classList.toggle('hidden', !e.target.checked));
-      document.getElementById('new-cir-file').addEventListener('change', async e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const status = document.getElementById('upload-file-status');
-        try {
-          let extracted = '';
-          if (file.name.toLowerCase().endsWith('.odt') && window.JSZip) {
-            status.textContent = `Reading ${file.name}...`;
-            const zip = await JSZip.loadAsync(file);
-            const xml = await zip.file('content.xml').async('string');
-            const doc = new DOMParser().parseFromString(xml, 'text/xml');
-            extracted = Array.from(doc.getElementsByTagNameNS('*', 'p')).map(p => p.textContent.trim()).filter(Boolean).join('\n');
-          } else extracted = await file.text();
-          document.getElementById('new-cir-text').value = extracted;
-          autoAnalyzeCircularText(extracted);
-          status.textContent = `Loaded "${file.name}" (${extracted.length.toLocaleString()} chars) — fields auto-filled!`;
-          showToast('Circular parsed & categorized');
-        } catch (err) { status.textContent = 'Could not read file — please paste text directly below.'; }
-      });
-
-      document.getElementById('form-add-circular').addEventListener('submit', e => {
-        e.preventDefault();
-        const text = document.getElementById('new-cir-text').value.trim();
-        const num = document.getElementById('new-cir-num').value.trim() || 'HO Circular (Uploaded)';
-        const date = document.getElementById('new-cir-date').value || new Date().toISOString().slice(0,10);
-        const signedBy = document.getElementById('new-cir-sign').value.trim() || 'VRL Head Office, Varur';
-        const title = document.getElementById('new-cir-title').value.trim();
-        const cat = document.getElementById('new-cir-cat').value;
-        if (!text || !title) return;
-
-        const newCir = { id: 'cir_custom_' + Date.now(), number: num, date, title, categories: [cat], isBranchOnly: cat === 'Branch Network', signedBy, source: 'Uploaded by Auditor', text, policyText: text };
-        const customCirs = safeGetStorage(STORAGE_KEY_CIR, []);
-        customCirs.unshift(newCir);
-        safeSetStorage(STORAGE_KEY_CIR, customCirs);
-        state.circulars.unshift(newCir);
-        state.circulars.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-        if (document.getElementById('new-cir-update-policy').checked) {
-          const targetId = document.getElementById('new-cir-target-policy').value;
-          const summary = document.getElementById('new-cir-summary').value.trim() || text.slice(0, 180);
-          if (targetId === '__NEW__') {
-            state.policies.unshift({ id: 'pol_custom_' + Date.now(), topic: title, category: cat, status: /not permitted|prohibited|ban/i.test(text) ? 'PROHIBITED' : 'ACTIVE', latestCircularNo: num, latestDate: date, signedBy, summary, rateTable: [], auditNotes: 'Added via Circular Hub upload.', keywords: (title + ' ' + summary).toLowerCase(), history: [] });
-          } else {
-            const pol = state.policies.find(p => p.id === targetId);
-            if (pol) {
-              pol.history = pol.history || [];
-              pol.history.unshift({ circularNo: pol.latestCircularNo, date: pol.latestDate, rule: pol.summary });
-              pol.latestCircularNo = num; pol.latestDate = date; pol.signedBy = signedBy; pol.summary = summary;
-            }
-          }
-          safeSetStorage(STORAGE_KEY_POL, state.policies);
-        }
-
-        populateFilters();
-        document.getElementById('form-add-circular').reset();
-        document.getElementById('update-policy-fields').classList.add('hidden');
-        showToast('New circular saved & policies updated');
-        switchTab('lookup');
-      });
-
-      document.getElementById('btn-reset-custom').addEventListener('click', () => {
-        try { localStorage.removeItem(STORAGE_KEY_CIR); localStorage.removeItem(STORAGE_KEY_POL); } catch (e) {}
-        initData(); populateFilters(); renderAll(); showToast('Reset to original 2013–2026 database');
-      });
-
       document.getElementById('btn-export-json').addEventListener('click', () => {
         const payload = { policies: state.policies, customCirculars: safeGetStorage(STORAGE_KEY_CIR, []), pins: state.pins };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1421,7 +1211,6 @@
         } catch (err) { showToast('Invalid JSON backup file'); }
       });
 
-      document.getElementById('new-cir-date').value = '2026-12-20';
     }
 
     // Register PWA Service Worker when hosted over HTTPS (GitHub Pages)
